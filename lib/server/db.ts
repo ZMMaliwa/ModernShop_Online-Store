@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import type { PGlite } from "@electric-sql/pglite"
 import type { Pool, PoolClient } from "pg"
+import { databaseUrl } from "./env"
 
 /**
  * One small database interface for the whole app, with two implementations:
@@ -62,9 +63,9 @@ export function fromPglite(pg: PGlite): Db {
 const g = globalThis as unknown as { __db?: Promise<Db>; __dbReady?: Promise<void> }
 
 async function connect(): Promise<Db> {
-  if (process.env.DATABASE_URL) {
+  if (databaseUrl()) {
     const { Pool } = await import("pg")
-    const url = process.env.DATABASE_URL
+    const url = databaseUrl()
     const local = /localhost|127\.0\.0\.1/.test(url)
     return fromPool(new Pool({ connectionString: url, ssl: local ? false : { rejectUnauthorized: false }, max: 5 }))
   }
@@ -84,7 +85,7 @@ export async function getDb(): Promise<Db> {
   g.__db ??= connect()
   const db = await g.__db
   // Local PGlite databases set themselves up; production runs `pnpm db:setup` at build time.
-  if (!process.env.DATABASE_URL) {
+  if (!databaseUrl()) {
     g.__dbReady ??= (async () => {
       const { migrate } = await import("./migrate")
       const { seedIfEmpty } = await import("./seed")

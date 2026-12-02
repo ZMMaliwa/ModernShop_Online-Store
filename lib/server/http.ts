@@ -61,6 +61,8 @@ export const idParam = (raw: string) => {
 /** The public URL of this site, for PayFast's return/notify links. Set APP_URL in production. */
 export function baseUrl(req: Request) {
   if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, "")
+  // On Vercel, use the stable production domain so PayFast links never point at a preview URL.
+  if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   const u = new URL(req.url)
   const proto = req.headers.get("x-forwarded-proto") ?? u.protocol.replace(":", "")
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? u.host

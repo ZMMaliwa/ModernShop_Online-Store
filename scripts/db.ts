@@ -6,9 +6,10 @@
 import { getDb } from "../lib/server/db"
 import { migrate } from "../lib/server/migrate"
 import { seedIfEmpty } from "../lib/server/seed"
+import { databaseUrl } from "../lib/server/env"
 
 async function main() {
-  if (!process.env.DATABASE_URL) {
+  if (!databaseUrl()) {
     console.log("DATABASE_URL not set: the app will use a local PGlite database, set up automatically on first request.")
     return
   }
