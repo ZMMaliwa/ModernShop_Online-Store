@@ -1,45 +1,32 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import "@fontsource-variable/inter"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
-import Header from "@/components/header"
-import Footer from "@/components/footer"
-import { CartProvider } from "@/components/cart-provider"
-import { AuthProvider } from "@/components/auth-provider"
-import FloatingChat from "@/components/floating-chat"
-import WhatsAppButton from "@/components/whatsapp-button"
-
-const inter = Inter({ subsets: ["latin"] })
+import { CartProvider } from "@/components/shop/cart-provider"
 
 export const metadata: Metadata = {
-  title: "Modern E-Commerce",
-  description: "All-in-one e-commerce solution for small to medium businesses",
-    generator: 'v0.app'
+  title: { default: "ModernShop: online store", template: "%s · ModernShop" },
+  description: "A full-stack e-commerce store: PostgreSQL, secure accounts, real stock control and PayFast payments.",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f131a" },
+  ],
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en-ZA" suppressHydrationWarning>
+      <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <AuthProvider>
-            <CartProvider>
-              <div className="flex min-h-screen flex-col">
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Footer />
-                <FloatingChat />
-                <WhatsAppButton />
-              </div>
-              <Toaster />
-            </CartProvider>
-          </AuthProvider>
+          <CartProvider>
+            {children}
+            <Toaster />
+          </CartProvider>
         </ThemeProvider>
       </body>
     </html>

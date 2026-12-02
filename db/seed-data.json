@@ -1,0 +1,426 @@
+{
+  "categories": [
+    {
+      "slug": "electronics",
+      "name": "Electronics",
+      "description": "Latest gadgets and tech accessories",
+      "image_url": "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "clothing-and-fashion",
+      "name": "Clothing & Fashion",
+      "description": "Trendy clothing for all occasions",
+      "image_url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "home-and-garden",
+      "name": "Home & Garden",
+      "description": "Everything for your home and garden",
+      "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "sports-and-fitness",
+      "name": "Sports & Fitness",
+      "description": "Fitness equipment and sportswear",
+      "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "beauty-and-health",
+      "name": "Beauty & Health",
+      "description": "Beauty products and health essentials",
+      "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "books-and-media",
+      "name": "Books & Media",
+      "description": "Books, magazines, and digital media",
+      "image_url": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "toys-and-games",
+      "name": "Toys & Games",
+      "description": "Fun toys and games for all ages",
+      "image_url": "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "automotive",
+      "name": "Automotive",
+      "description": "Car accessories and automotive parts",
+      "image_url": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "food-and-beverages",
+      "name": "Food & Beverages",
+      "description": "Gourmet food and premium beverages",
+      "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop"
+    },
+    {
+      "slug": "pet-supplies",
+      "name": "Pet Supplies",
+      "description": "Everything your pets need",
+      "image_url": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop"
+    }
+  ],
+  "products": [
+    {
+      "slug": "wireless-bluetooth-earbuds",
+      "name": "Wireless Bluetooth Earbuds",
+      "description": "Premium wireless earbuds with noise cancellation and 24-hour battery life. Perfect for music lovers and professionals.",
+      "price_cents": 29900,
+      "stock": 25,
+      "image_url": "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&h=400&fit=crop",
+      "category": "electronics",
+      "featured": true
+    },
+    {
+      "slug": "smartphone-fast-charger",
+      "name": "Smartphone Fast Charger",
+      "description": "65W fast charging adapter compatible with all major smartphone brands. Charges your device up to 80% in 30 minutes.",
+      "price_cents": 8900,
+      "stock": 50,
+      "image_url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop",
+      "category": "electronics",
+      "featured": false
+    },
+    {
+      "slug": "portable-waterproof-speaker",
+      "name": "Portable Waterproof Speaker",
+      "description": "Waterproof portable speaker with 12-hour battery and premium sound quality. Perfect for outdoor adventures.",
+      "price_cents": 19900,
+      "stock": 15,
+      "image_url": "/portable-waterproof-speaker.png",
+      "category": "electronics",
+      "featured": true
+    },
+    {
+      "slug": "usb-c-hub-multi-port",
+      "name": "USB-C Hub Multi-Port",
+      "description": "7-in-1 USB-C hub with HDMI, USB 3.0, and SD card slots. Essential for modern laptops and tablets.",
+      "price_cents": 14900,
+      "stock": 30,
+      "image_url": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&h=400&fit=crop",
+      "category": "electronics",
+      "featured": false
+    },
+    {
+      "slug": "wireless-phone-stand",
+      "name": "Wireless Phone Stand",
+      "description": "Adjustable wireless charging stand for smartphones and tablets. Supports fast wireless charging.",
+      "price_cents": 7900,
+      "stock": 40,
+      "image_url": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=400&fit=crop",
+      "category": "electronics",
+      "featured": false
+    },
+    {
+      "slug": "led-desk-lamp",
+      "name": "LED Desk Lamp",
+      "description": "Smart LED desk lamp with adjustable brightness and color temperature. Perfect for work and study.",
+      "price_cents": 12900,
+      "stock": 20,
+      "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      "category": "electronics",
+      "featured": false
+    },
+    {
+      "slug": "premium-cotton-t-shirt-modern-fit",
+      "name": "Premium Cotton T-Shirt - Modern Fit",
+      "description": "100% organic cotton t-shirt with modern fit and premium quality. Available in multiple colors and sizes.",
+      "price_cents": 8900,
+      "stock": 100,
+      "image_url": "/premium-cotton-t-shirt-modern-fit.png",
+      "category": "clothing-and-fashion",
+      "featured": true
+    },
+    {
+      "slug": "contemporary-designer-jeans",
+      "name": "Contemporary Designer Jeans",
+      "description": "Contemporary fit denim jeans with premium stretch fabric. Designed for comfort and style.",
+      "price_cents": 29900,
+      "stock": 45,
+      "image_url": "/contemporary-designer-jeans.png",
+      "category": "clothing-and-fashion",
+      "featured": true
+    },
+    {
+      "slug": "casual-fleece-hoodie",
+      "name": "Casual Fleece Hoodie",
+      "description": "Comfortable fleece hoodie perfect for casual wear and layering. Soft and warm material.",
+      "price_cents": 17900,
+      "stock": 60,
+      "image_url": "/casual-fleece-hoodie.png",
+      "category": "clothing-and-fashion",
+      "featured": false
+    },
+    {
+      "slug": "lightweight-cushioned-running-shoes",
+      "name": "Lightweight Cushioned Running Shoes",
+      "description": "Lightweight cushioned running shoes with breathable mesh upper. Perfect for daily runs and workouts.",
+      "price_cents": 39900,
+      "stock": 35,
+      "image_url": "/lightweight-cushioned-running-shoes.png",
+      "category": "clothing-and-fashion",
+      "featured": true
+    },
+    {
+      "slug": "classic-baseball-cap",
+      "name": "Classic Baseball Cap",
+      "description": "Classic adjustable baseball cap with embroidered logo. One size fits all.",
+      "price_cents": 6900,
+      "stock": 80,
+      "image_url": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=400&fit=crop",
+      "category": "clothing-and-fashion",
+      "featured": false
+    },
+    {
+      "slug": "genuine-leather-wallet",
+      "name": "Genuine Leather Wallet",
+      "description": "Genuine leather bifold wallet with RFID blocking technology. Multiple card slots and bill compartments.",
+      "price_cents": 14900,
+      "stock": 25,
+      "image_url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=400&fit=crop",
+      "category": "clothing-and-fashion",
+      "featured": false
+    },
+    {
+      "slug": "ceramic-coffee-mug-set",
+      "name": "Ceramic Coffee Mug Set",
+      "description": "Set of 4 handcrafted ceramic mugs perfect for coffee and tea. Dishwasher and microwave safe.",
+      "price_cents": 7900,
+      "stock": 50,
+      "image_url": "https://images.unsplash.com/photo-1514228742587-6b1558fcf93a?w=400&h=400&fit=crop",
+      "category": "home-and-garden",
+      "featured": false
+    },
+    {
+      "slug": "indoor-plant-collection",
+      "name": "Indoor Plant Collection",
+      "description": "Set of 3 low-maintenance indoor plants in decorative pots. Perfect for improving air quality.",
+      "price_cents": 15900,
+      "stock": 20,
+      "image_url": "/indoor-plant-collection.png",
+      "category": "home-and-garden",
+      "featured": true
+    },
+    {
+      "slug": "scented-candle-set",
+      "name": "Scented Candle Set",
+      "description": "Set of 3 premium soy wax candles with relaxing scents. Burns for up to 40 hours each.",
+      "price_cents": 9900,
+      "stock": 40,
+      "image_url": "https://images.unsplash.com/photo-1602874801006-e26d405c9c8f?w=400&h=400&fit=crop",
+      "category": "home-and-garden",
+      "featured": false
+    },
+    {
+      "slug": "stainless-steel-kitchen-utensil-set",
+      "name": "Stainless Steel Kitchen Utensil Set",
+      "description": "Complete 12-piece stainless steel kitchen utensil set. Dishwasher safe and rust-resistant.",
+      "price_cents": 12900,
+      "stock": 30,
+      "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop",
+      "category": "home-and-garden",
+      "featured": false
+    },
+    {
+      "slug": "decorative-throw-pillow-set",
+      "name": "Decorative Throw Pillow Set",
+      "description": "Set of 2 decorative throw pillows with removable covers. Machine washable and fade-resistant.",
+      "price_cents": 8900,
+      "stock": 60,
+      "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop",
+      "category": "home-and-garden",
+      "featured": false
+    },
+    {
+      "slug": "modern-abstract-wall-art",
+      "name": "Modern Abstract Wall Art",
+      "description": "Modern abstract wall art print ready for framing. High-quality canvas print with vibrant colors.",
+      "price_cents": 6900,
+      "stock": 25,
+      "image_url": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=400&fit=crop",
+      "category": "home-and-garden",
+      "featured": false
+    },
+    {
+      "slug": "premium-yoga-mat",
+      "name": "Premium Yoga Mat",
+      "description": "Non-slip premium yoga mat with alignment lines and carrying strap. 6mm thick for extra comfort.",
+      "price_cents": 14900,
+      "stock": 35,
+      "image_url": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": true
+    },
+    {
+      "slug": "insulated-water-bottle",
+      "name": "Insulated Water Bottle",
+      "description": "Double-wall insulated water bottle keeps drinks cold for 24 hours. BPA-free and leak-proof.",
+      "price_cents": 7900,
+      "stock": 70,
+      "image_url": "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": false
+    },
+    {
+      "slug": "resistance-bands-set",
+      "name": "Resistance Bands Set",
+      "description": "Set of 5 resistance bands with different resistance levels and door anchor. Perfect for home workouts.",
+      "price_cents": 5900,
+      "stock": 45,
+      "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": false
+    },
+    {
+      "slug": "smart-fitness-tracker",
+      "name": "Smart Fitness Tracker",
+      "description": "Smart fitness tracker with heart rate monitor and sleep tracking. 7-day battery life.",
+      "price_cents": 19900,
+      "stock": 25,
+      "image_url": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": true
+    },
+    {
+      "slug": "quick-dry-gym-towel-set",
+      "name": "Quick-Dry Gym Towel Set",
+      "description": "Quick-dry microfiber towel set perfect for gym and sports activities. Antibacterial and odor-resistant.",
+      "price_cents": 4900,
+      "stock": 80,
+      "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": false
+    },
+    {
+      "slug": "protein-shaker-bottle",
+      "name": "Protein Shaker Bottle",
+      "description": "BPA-free protein shaker with mixing ball and measurement markings. Leak-proof and dishwasher safe.",
+      "price_cents": 3900,
+      "stock": 100,
+      "image_url": "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400&h=400&fit=crop",
+      "category": "sports-and-fitness",
+      "featured": false
+    },
+    {
+      "slug": "moisturizing-face-cream",
+      "name": "Moisturizing Face Cream",
+      "description": "Hydrating face cream with hyaluronic acid and vitamin E. Suitable for all skin types.",
+      "price_cents": 8900,
+      "stock": 60,
+      "image_url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": true
+    },
+    {
+      "slug": "natural-lip-balm-set",
+      "name": "Natural Lip Balm Set",
+      "description": "Set of 3 nourishing lip balms with natural ingredients. SPF 15 protection and long-lasting moisture.",
+      "price_cents": 2900,
+      "stock": 120,
+      "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": false
+    },
+    {
+      "slug": "professional-makeup-brush-set",
+      "name": "Professional Makeup Brush Set",
+      "description": "Professional 12-piece makeup brush set with synthetic bristles. Includes storage case.",
+      "price_cents": 7900,
+      "stock": 40,
+      "image_url": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": false
+    },
+    {
+      "slug": "nourishing-hair-serum",
+      "name": "Nourishing Hair Serum",
+      "description": "Nourishing hair serum for shine and frizz control. Contains argan oil and keratin.",
+      "price_cents": 6900,
+      "stock": 50,
+      "image_url": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": false
+    },
+    {
+      "slug": "skincare-face-mask-set",
+      "name": "Skincare Face Mask Set",
+      "description": "Set of 5 different face masks for various skin concerns. Hydrating, purifying, and anti-aging.",
+      "price_cents": 5900,
+      "stock": 70,
+      "image_url": "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": false
+    },
+    {
+      "slug": "travel-perfume-set",
+      "name": "Travel Perfume Set",
+      "description": "Set of 3 travel-size perfumes with different scent profiles. Perfect for on-the-go freshness.",
+      "price_cents": 9900,
+      "stock": 30,
+      "image_url": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=400&fit=crop",
+      "category": "beauty-and-health",
+      "featured": false
+    },
+    {
+      "slug": "self-help-book-collection",
+      "name": "Self-Help Book Collection",
+      "description": "Collection of 3 bestselling self-improvement books. Transform your mindset and achieve your goals.",
+      "price_cents": 14900,
+      "stock": 25,
+      "image_url": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": true
+    },
+    {
+      "slug": "healthy-recipe-cookbook",
+      "name": "Healthy Recipe Cookbook",
+      "description": "Comprehensive cookbook with 200+ healthy and delicious recipes. Includes nutritional information.",
+      "price_cents": 8900,
+      "stock": 40,
+      "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": false
+    },
+    {
+      "slug": "bestselling-fiction-novel",
+      "name": "Bestselling Fiction Novel",
+      "description": "Award-winning fiction novel that topped bestseller lists. A captivating story you won't put down.",
+      "price_cents": 7900,
+      "stock": 60,
+      "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": false
+    },
+    {
+      "slug": "business-strategy-guide",
+      "name": "Business Strategy Guide",
+      "description": "Comprehensive guide to modern business strategy and leadership. Essential for entrepreneurs.",
+      "price_cents": 11900,
+      "stock": 20,
+      "image_url": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": false
+    },
+    {
+      "slug": "travel-photography-book",
+      "name": "Travel Photography Book",
+      "description": "Stunning collection of travel photography from around the world. Coffee table book with inspiring images.",
+      "price_cents": 9900,
+      "stock": 15,
+      "image_url": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": false
+    },
+    {
+      "slug": "children-s-activity-book",
+      "name": "Children's Activity Book",
+      "description": "Interactive activity book for children ages 5-10 with puzzles and games. Educational and fun.",
+      "price_cents": 4900,
+      "stock": 80,
+      "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      "category": "books-and-media",
+      "featured": false
+    }
+  ]
+}

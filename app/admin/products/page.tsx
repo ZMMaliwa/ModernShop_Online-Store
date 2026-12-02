@@ -1,188 +1,61 @@
-"use client"
-
-import { useAuth } from "@/components/auth-provider"
-import AdminLayout from "@/components/admin-layout"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Badge } from "@/components/ui/badge"
-import { Edit, MoreHorizontal, Plus, Search, Trash2 } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
-import { formatCurrency } from "@/lib/utils"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { getSellerProducts, deleteProduct } from "@/lib/products"
-import { useToast } from "@/components/ui/use-toast"
+import { Plus } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/admin/page-header"
+import { SearchForm } from "@/components/admin/search-form"
+import { Pagination } from "@/components/pagination"
+import { ProductImage } from "@/components/shop/product-image"
+import { listProducts } from "@/lib/server/catalog"
+import { formatZAR } from "@/lib/money"
+import { cn } from "@/lib/utils"
 
-export default function AdminProductsPage() {
-  const { user, isAuthenticated, isLoading } = useAuth()
-  const router = useRouter()
-  const { toast } = useToast()
+export const metadata: Metadata = { title: "Products · Admin" }
 
-  const [products, setProducts] = useState([])
-  const [isLoadingProducts, setIsLoadingProducts] = useState(true)
-  const [searchQuery, setSearchQuery] = useState("")
-
-  useEffect(() => {
-    if (!isLoading && (!isAuthenticated || user?.role !== "seller")) {
-      router.push("/auth/login?redirectTo=/admin/products")
-    }
-  }, [isAuthenticated, isLoading, router, user])
-
-  useEffect(() => {
-    if (isAuthenticated && user?.role === "seller") {
-      loadProducts()
-    }
-  }, [isAuthenticated, user])
-
-  const loadProducts = async () => {
-    setIsLoadingProducts(true)
-    try {
-      const data = await getSellerProducts(user.id)
-      setProducts(data)
-    } catch (error) {
-      console.error("Error loading products:", error)
-      toast({
-        title: "Error",
-        description: "Failed to load products. Please try again.",
-        variant: "destructive",
-      })
-    } finally {
-      setIsLoadingProducts(false)
-    }
-  }
-
-  const handleDeleteProduct = async (productId) => {
-    try {
-      await deleteProduct(productId)
-      toast({
-        title: "Product deleted",
-        description: "The product has been deleted successfully.",
-      })
-      loadProducts()
-    } catch (error) {
-      console.error("Error deleting product:", error)
-      toast({
-        title: "Error",
-        description: "Failed to delete product. Please try again.",
-        variant: "destructive",
-      })
-    }
-  }
-
-  const filteredProducts = products.filter(
-    (product) =>
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.description.toLowerCase().includes(searchQuery.toLowerCase()),
-  )
-
-  if (isLoading || !isAuthenticated || user?.role !== "seller") {
-    return <div className="container py-12 text-center">Loading...</div>
-  }
-
+export default async function AdminProducts({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
+  const sp = await searchParams
+  const page = Math.max(1, Number(sp.page) || 1)
+  const r = await listProducts({ q: sp.q, page, pageSize: 20, includeInactive: true, sort: "name" })
   return (
-    <AdminLayout>
-      <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold tracking-tight">Products</h2>
-          <Link href="/admin/products/new">
-            <Button className="gap-1">
-              <Plus className="h-4 w-4" /> Add Product
-            </Button>
-          </Link>
-        </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Product Management</CardTitle>
-            <CardDescription>Manage your product inventory, add new products, or update existing ones.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="relative flex-1">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search products..."
-                  className="pl-8"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-              <Button variant="outline">Filter</Button>
-            </div>
-
-            {isLoadingProducts ? (
-              <div className="text-center py-8">Loading products...</div>
-            ) : filteredProducts.length === 0 ? (
-              <div className="text-center py-8">
-                {searchQuery ? "No products match your search." : "You haven't added any products yet."}
-              </div>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Price</TableHead>
-                    <TableHead>Inventory</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredProducts.map((product) => (
-                    <TableRow key={product.id}>
-                      <TableCell className="font-medium">{product.name}</TableCell>
-                      <TableCell>{product.categoryName}</TableCell>
-                      <TableCell>{formatCurrency(product.price)}</TableCell>
-                      <TableCell>{product.inventory}</TableCell>
-                      <TableCell>
-                        <Badge variant={product.inventory > 0 ? "default" : "destructive"}>
-                          {product.inventory > 0 ? "In Stock" : "Out of Stock"}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                              <MoreHorizontal className="h-4 w-4" />
-                              <span className="sr-only">Open menu</span>
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem asChild>
-                              <Link href={`/admin/products/${product.id}`}>
-                                <Edit className="mr-2 h-4 w-4" /> Edit
-                              </Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              className="text-destructive focus:text-destructive"
-                              onClick={() => handleDeleteProduct(product.id)}
-                            >
-                              <Trash2 className="mr-2 h-4 w-4" /> Delete
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+    <>
+      <PageHeader title="Products" description={`${r.total} product${r.total === 1 ? "" : "s"}`} actions={<Button asChild><Link href="/admin/products/new"><Plus /> Add product</Link></Button>} />
+      <div className="mb-4"><SearchForm defaultValue={sp.q} placeholder="Search products" /></div>
+      <div className="overflow-x-auto rounded-xl border bg-card">
+        <table className="w-full text-sm">
+          <thead className="border-b bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-medium">Product</th>
+              <th scope="col" className="px-4 py-3 font-medium">Category</th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">Price</th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">Stock</th>
+              <th scope="col" className="px-4 py-3 font-medium">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y">
+            {r.items.map((p) => (
+              <tr key={p.id} className="hover:bg-muted/40">
+                <td className="px-4 py-2.5">
+                  <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3 font-medium hover:underline underline-offset-4">
+                    <ProductImage src={p.imageUrl} alt="" className="size-10 shrink-0 rounded-md" />
+                    <span className="line-clamp-1">{p.name}</span>
+                  </Link>
+                </td>
+                <td className="px-4 py-2.5 text-muted-foreground">{p.categoryName ?? "—"}</td>
+                <td className="tabular px-4 py-2.5 text-right">{formatZAR(p.priceCents)}</td>
+                <td className={cn("tabular px-4 py-2.5 text-right font-medium", p.stock === 0 ? "text-destructive" : p.stock <= 10 && "text-warning")}>{p.stock}</td>
+                <td className="px-4 py-2.5">
+                  <span className={cn("rounded-full px-2 py-0.5 text-xs", p.active ? "bg-success/15 text-success" : "bg-muted text-muted-foreground")}>{p.active ? "Active" : "Hidden"}</span>
+                  {p.featured && <span className="ml-1.5 rounded-full bg-accent px-2 py-0.5 text-xs text-accent-foreground">Featured</span>}
+                </td>
+              </tr>
+            ))}
+            {!r.items.length && (
+              <tr><td colSpan={5} className="px-4 py-10 text-center text-muted-foreground">No products match “{sp.q}”.</td></tr>
             )}
-          </CardContent>
-        </Card>
+          </tbody>
+        </table>
       </div>
-    </AdminLayout>
+      <div className="mt-6"><Pagination page={r.page} pageCount={r.pageCount} hrefFor={(p) => `/admin/products?${new URLSearchParams({ ...(sp.q ? { q: sp.q } : {}), page: String(p) })}`} /></div>
+    </>
   )
 }
