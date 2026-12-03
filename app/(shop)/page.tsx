@@ -14,8 +14,8 @@ export default async function HomePage() {
       <section className="border-b bg-gradient-to-b from-accent/60 to-background">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
           <div className="space-y-6">
-            <p className="text-sm font-medium text-primary">Delivered across South Africa</p>
-            <h1 className="text-4xl font-semibold leading-[1.1] sm:text-5xl">Everyday essentials, thoughtfully chosen.</h1>
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"><span className="size-1.5 rounded-full bg-primary" aria-hidden /> Delivered across South Africa</p>
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl">Everyday essentials, thoughtfully chosen.</h1>
             <p className="max-w-md text-lg text-muted-foreground">
               Tech, home, fashion and more, with live stock levels, secure checkout through PayFast and order tracking from your account.
             </p>
@@ -26,7 +26,7 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3" aria-hidden>
             {featured.slice(0, 4).map((p, i) => (
-              <ProductImage key={p.id} src={p.imageUrl} alt="" eager className={`aspect-square rounded-2xl ${i % 2 ? "translate-y-6" : ""}`} />
+              <ProductImage key={p.id} src={p.imageUrl} alt="" eager className={`aspect-square rounded-3xl shadow-xl shadow-black/5 ring-1 ring-black/5 ${i % 2 ? "translate-y-6" : ""}`} />
             ))}
           </div>
         </div>

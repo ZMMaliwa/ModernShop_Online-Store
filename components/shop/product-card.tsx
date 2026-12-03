@@ -7,7 +7,7 @@ import { StockBadge } from "./stock-badge"
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm shadow-black/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/[0.06]">
       <Link href={`/products/${product.slug}`} className="block focus-visible:ring-inset" aria-label={product.name}>
         <ProductImage src={product.imageUrl} alt="" className="aspect-square transition-transform duration-300 group-hover:scale-[1.02]" />
       </Link>
